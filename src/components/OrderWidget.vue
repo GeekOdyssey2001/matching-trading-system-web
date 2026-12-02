@@ -60,7 +60,6 @@
     import CodeInput from './CodeInput'
     import {sendOrder} from '../api/orderApi'
     import {constants} from '../api/constants'
-    import * as moment from 'moment'
 
 
     export default {
@@ -103,7 +102,7 @@
                         / this.price
                     )
                 }
-            }
+            },
             updateSelectedCode(item){
                 this.code = item.code;
                 this.name = item.name;
@@ -114,7 +113,7 @@
                 sendOrder({
                     uid: sessionStorage.getItem("uid"),
                     type: constants.NEW_ORDER,
-                    timestamp: moment.now(),
+                    timestamp: Date.now(),
                     code: this.code,
                     direction: this.direction,
                     price: this.price * constants.MULTI_FACTOR,
